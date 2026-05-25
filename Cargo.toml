@@ -1,0 +1,36 @@
+[package]
+name = "lance-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "4.12.1"
+arrow = { version = "56.1", optional = false, features = ["prettyprint"] }
+arrow-array = "56.1"
+arrow-schema = "56.1"
+chrono = { version = "0.4.41", default-features = false, features = [
+    "std",
+    "now",
+    "serde",
+] }
+lance = "1.0.1"
+lance-index = "1.0.1"
+lance-linalg = "1.0.1"
+futures = "0.3.31"
+serde = { version = "^1" }
+serde_json = { version = "1" }
+tokio = { version = "1.23", features = [
+    "rt-multi-thread",
+    "macros",
+    "fs",
+    "sync",
+] }
+uuid = { version = "1.2", features = ["v4", "serde"] }
+clap = { version = "4.5.4", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.24.0"
+tokio = { version = "1.23", features = ["test-util"] }
+
+[profile.dev]
+incremental = true
